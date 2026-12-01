@@ -32,7 +32,8 @@
         </section>
         <form action="about:blank" method="post" target="_blank" aria-labelledby="form-heading">
             <h2 id="form-heading">F3 · Detailing estimate form</h2>
-            <p class="help"><strong>F4 · Entry requirements.</strong> Complete the required fields before submitting.</p>
+            <p class="help"><strong>F4 · Entry requirements.</strong> Complete the required fields before submitting.
+            </p>
             <fieldset>
                 <legend>Vehicle and service</legend>
                 <div class="field">
@@ -62,7 +63,8 @@
                 </label>
                 <div class="field">
                     <label for="vehicle-notes">Vehicle condition notes (optional)</label>
-                    <p class="help" id="vehicle-notes-help">Describe the vehicle condition in up to 200 characters. Leave out personal and payment details.</p>
+                    <p class="help" id="vehicle-notes-help">Describe the vehicle condition in up to 200 characters.
+                        Leave out personal and payment details.</p>
                     <textarea id="vehicle-notes" name="vehicle_notes" maxlength="200"
                         aria-describedby="vehicle-notes-help"></textarea>
                 </div>
@@ -71,13 +73,15 @@
                 <legend>Service area and follow-up</legend>
                 <div class="field">
                     <label for="service-zip">Service ZIP code (required)</label>
-                    <p class="help" id="service-zip-help">Enter five digits, including any leading zero, such as 01234.</p>
+                    <p class="help" id="service-zip-help">Enter five digits, including any leading zero, such as 01234.
+                    </p>
                     <input id="service-zip" name="service_zip" type="text" autocomplete="postal-code"
                         inputmode="numeric" pattern="[0-9]{5}" aria-describedby="service-zip-help" required>
                 </div>
                 <div class="field">
                     <label for="estimate-email">Email for estimate (required)</label>
-                    <p class="help" id="estimate-email-help">Enter a fictional email in the format driver@example.com.</p>
+                    <p class="help" id="estimate-email-help">Enter a fictional email in the format driver@example.com.
+                    </p>
                     <input id="estimate-email" name="email" type="email" autocomplete="email"
                         aria-describedby="estimate-email-help" required>
                 </div>
@@ -125,31 +129,39 @@
 
             <h3>Disabled</h3>
             <div class="field">
-                <p class="help" id="state-disabled-message">This example button is unavailable because the specimen is outside the estimate form.</p>
+                <p class="help" id="state-disabled-message">This example button is unavailable because the specimen is
+                    outside the estimate form.</p>
                 <button type="button" disabled aria-describedby="state-disabled-message">Request estimate</button>
             </div>
 
             <h3>Simulated server-returned error</h3>
-            <p>The ZIP passed the five-digit format check. In this simulation, it falls outside the demo service area.</p>
+            <p>The ZIP passed the five-digit format check. In this simulation, it falls outside the demo service area.
+            </p>
             <div class="error-summary">
                 <h4>Review the service ZIP code</h4>
                 <p><a href="#state-server-zip">Service ZIP code is outside the demo service area</a></p>
             </div>
             <p><strong>Vehicle:</strong> Car<br>
                 <strong>Requested service:</strong> Interior detail<br>
-                <strong>Email for estimate:</strong> driver@example.com</p>
+                <strong>Email for estimate:</strong> driver@example.com
+            </p>
             <div class="field field-error">
                 <label for="state-server-zip">Service ZIP code (required)</label>
-                <input id="state-server-zip" type="text" value="99501" inputmode="numeric" pattern="[0-9]{5}"
-                    required aria-invalid="true" aria-describedby="state-server-message">
+                <input id="state-server-zip" type="text" value="99501" inputmode="numeric" pattern="[0-9]{5}" required
+                    aria-invalid="true" aria-describedby="state-server-message">
                 <p id="state-server-message"><strong>Error:</strong> 99501 is outside the demo service area.
                     For this exercise, replace it with the fictional test ZIP 21201.</p>
             </div>
         </section>
         <section id="documentation">
             <h2>F2 and F6 · Planning and Evidence</h2>
-            <p>Link your field inventory, state matrix, fictional test-data list, completed test record, and AI
-                disclosure.</p>
+            <ul>
+                <li><a href="field-inventory-template.html">F2 field inventory</a></li>
+                <li><a href="#states">F5 state and recovery examples</a></li>
+                <li><a href="f5-state-matrix.md">F5 state matrix</a></li>
+                <li><a href="f6-test-record.md">F6 test record and fictional test inputs</a></li>
+                <li><a href="127.0.0.1_5500_index.html.png">768px layout screenshot</a></li>
+            </ul>
         </section>
     </main>
 </body>
