@@ -84,21 +84,67 @@
             </fieldset>
             <button type="submit">Request estimate</button>
         </form>
-        <section id="states">
-            <h2>F5 · State and Recovery Specimen</h2>
-            <p>Document default, focus, required, valid, invalid, disabled, and a static server-returned error. Keep
-                this section separate from the primary blank form when necessary to avoid misleading users.</p>
-            <div class="error-summary">
-                <h3>There is a problem with the fictional submission</h3>
-                <p><a href="#error-example">Email address needs attention</a></p>
+        <section id="states" aria-labelledby="states-heading">
+            <h2 id="states-heading">F5 · State and Recovery Specimen</h2>
+            <p>These examples use fictional details and are separate from the estimate form.</p>
+
+            <h3>Default</h3>
+            <div class="field">
+                <label for="state-default">Vehicle condition notes (optional)</label>
+                <textarea id="state-default" maxlength="200"></textarea>
             </div>
+
+            <h3>Focus</h3>
+            <div class="field">
+                <label for="state-focus">Service ZIP code</label>
+                <p class="help" id="state-focus-help">Tab to this field to see the focus outline.</p>
+                <input id="state-focus" type="text" inputmode="numeric" aria-describedby="state-focus-help">
+            </div>
+
+            <h3>Required</h3>
+            <div class="field">
+                <label for="state-required">Email for estimate (required)</label>
+                <input id="state-required" type="email" required>
+            </div>
+
+            <h3>Valid</h3>
+            <div class="field">
+                <label for="state-valid">Email for estimate</label>
+                <input id="state-valid" type="email" value="driver@example.com" readonly
+                    aria-describedby="state-valid-message">
+                <p class="help" id="state-valid-message"><strong>Accepted:</strong> The email format is valid.</p>
+            </div>
+
+            <h3>Invalid</h3>
             <div class="field field-error">
-                <label for="error-example">Email address</label>
-                <input id="error-example" type="email" value="alex.example" aria-invalid="true"
-                    aria-describedby="error-message">
-                <p id="error-message"><strong>Error:</strong> Enter an address in the format name@example.com.</p>
+                <label for="state-invalid">Service ZIP code</label>
+                <input id="state-invalid" type="text" inputmode="numeric" pattern="[0-9]{5}" value="1234"
+                    aria-invalid="true" aria-describedby="state-invalid-message">
+                <p id="state-invalid-message"><strong>Error:</strong> Enter five digits, such as 01234.</p>
             </div>
-            <button type="button" disabled>Disabled example</button>
+
+            <h3>Disabled</h3>
+            <div class="field">
+                <p class="help" id="state-disabled-message">This example button is unavailable because the specimen is outside the estimate form.</p>
+                <button type="button" disabled aria-describedby="state-disabled-message">Request estimate</button>
+            </div>
+
+            <h3>Simulated server-returned error</h3>
+            <p>The ZIP passed the five-digit format check. In this simulation, it falls outside the demo service area.</p>
+            <div class="error-summary">
+                <h4>Review the service ZIP code</h4>
+                <p><a href="#state-server-zip">Service ZIP code is outside the demo service area</a></p>
+            </div>
+            <p><strong>Vehicle:</strong> Car<br>
+                <strong>Requested service:</strong> Interior detail<br>
+                <strong>Email for estimate:</strong> driver@example.com</p>
+            <div class="field field-error">
+                <label for="state-server-zip">Service ZIP code (required)</label>
+                <input id="state-server-zip" type="text" value="99501" inputmode="numeric" pattern="[0-9]{5}"
+                    required aria-invalid="true" aria-describedby="state-server-message">
+                <p id="state-server-message"><strong>Error:</strong> 99501 is outside the demo service area.
+                    For this exercise, replace it with the fictional test ZIP 21201.</p>
+            </div>
         </section>
         <section id="documentation">
             <h2>F2 and F6 · Planning and Evidence</h2>
