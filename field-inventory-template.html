@@ -1,61 +1,201 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Field Inventory</title>
-        <style>
-        body{
-            font-family:Arial,sans-serif;
-            line-height:1.5;
-            max-width:80rem;
-            margin:auto;
-            padding:1rem;
-            color:#191919;
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Field Inventory</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            max-width: 80rem;
+            margin: auto;
+            padding: 1rem;
+            color: #191919;
         }
-        table{
-            width:100%;
-            border-collapse:collapse;
+
+        .table-scroll {
+            overflow-x: auto;
         }
-        th,td{
-            padding:.6rem;
-            border:1px solid #999;
-            text-align:left;
-            vertical-align:top;
+
+        .table-scroll:focus-visible {
+            outline: 3px solid #2857a0;
+            outline-offset: 3px;
         }
-        th{
-            background:#f1f1f1;
+
+        table {
+            width: 100%;
+            min-width: 60rem;
+            border-collapse: collapse;
         }
-        </style>
-        </head>
-        <body>
-            <h1>F2 · Task and Data Plan</h1>
-            <p>Duplicate rows as needed. Justify every collected value.</p>
+
+        caption {
+            text-align: left;
+            font-weight: bold;
+            padding-bottom: .5rem;
+        }
+
+        th,
+        td {
+            padding: .6rem;
+            border: 1px solid #999;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>F2 · Task and Data Plan</h1>
+
+        <p>
+            A customer requests a mobile detailing estimate from Watkins Bros
+            Detailing for one vehicle. The vehicle type, requested service, and
+            extra cleaning can affect the estimate. A ZIP code is enough for an
+            initial service-area check.
+        </p>
+
+        <p>
+            For a real request, the business would review the details and email
+            an estimate or ask for clarification. In this prototype, the customer
+            uses fictional information and sees an on-page confirmation. No
+            request is sent.
+        </p>
+
+        <div class="table-scroll" role="region" aria-label="Mobile detailing field inventory" tabindex="0">
             <table>
+                <caption>Mobile detailing estimate controls</caption>
                 <thead>
                     <tr>
-                        <th>Visible label / question</th>
-                        <th>Why necessary now?</th>
-                        <th>Required?</th>
-                        <th>Native control/type</th>
-                        <th>Submitted name/value</th>
-                        <th>Autocomplete/inputmode</th>
-                        <th>Constraint/instruction</th>
-                        <th>Sensitivity and minimization decision</th>
+                        <th scope="col">Visible label / question</th>
+                        <th scope="col">Why necessary now?</th>
+                        <th scope="col">Required?</th>
+                        <th scope="col">Native control/type</th>
+                        <th scope="col">Submitted name/value</th>
+                        <th scope="col">Autocomplete/inputmode</th>
+                        <th scope="col">Constraint/instruction</th>
+                        <th scope="col">Sensitivity and minimization decision</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     <tr>
-                        <td>Example only</td>
-                        <td>Replace</td>
-                        <td>Yes/No</td>
-                        <td>Replace</td>
-                        <td>Replace</td>
-                        <td>Replace or N/A</td>
-                        <td>Replace or none</td>
-                        <td>Replace</td>
+                        <th scope="rowgroup" colspan="8">Vehicle and service</th>
+                    </tr>
+                    <tr>
+                        <th scope="row">Vehicle type</th>
+                        <td>Base pricing depends on the vehicle type.</td>
+                        <td>Yes</td>
+                        <td><code>select</code></td>
+                        <td>
+                            <code>vehicle_type</code> =
+                            <code>car</code>, <code>suv</code>,
+                            <code>van</code>, or <code>truck</code>
+                        </td>
+                        <td>N/A</td>
+                        <td>Choose one type. The initial prompt has an empty value.</td>
+                        <td>Collect the vehicle category only. Omit the plate and VIN.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Interior detail</th>
+                        <td>Identifies a request for interior-only pricing.</td>
+                        <td>Yes, one option in the service group</td>
+                        <td><code>input type="radio"</code></td>
+                        <td><code>service=interior</code></td>
+                        <td>N/A</td>
+                        <td>Choose one option under “Requested service.”</td>
+                        <td>Collect the service choice only.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Exterior detail</th>
+                        <td>Identifies a request for exterior-only pricing.</td>
+                        <td>Yes, one option in the service group</td>
+                        <td><code>input type="radio"</code></td>
+                        <td><code>service=exterior</code></td>
+                        <td>N/A</td>
+                        <td>Choose one option under “Requested service.”</td>
+                        <td>Collect the service choice only.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Full detail</th>
+                        <td>Identifies a request for both interior and exterior pricing.</td>
+                        <td>Yes, one option in the service group</td>
+                        <td><code>input type="radio"</code></td>
+                        <td><code>service=full</code></td>
+                        <td>N/A</td>
+                        <td>Choose one option under “Requested service.”</td>
+                        <td>Collect the service choice only.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Pet hair removal</th>
+                        <td>Flags extra cleaning that may affect the price.</td>
+                        <td>No</td>
+                        <td><code>input type="checkbox"</code></td>
+                        <td><code>pet_hair=yes</code> when checked</td>
+                        <td>N/A</td>
+                        <td>Check if you want pet hair removed.</td>
+                        <td>Collect only whether the add-on is requested.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Vehicle condition notes</th>
+                        <td>Lets customers mention pricing factors such as heavy stains or stuck-on debris.</td>
+                        <td>No</td>
+                        <td><code>textarea</code></td>
+                        <td><code>vehicle_notes</code> = entered text</td>
+                        <td>N/A</td>
+                        <td>Describe the vehicle condition in up to 200 characters.</td>
+                        <td>Ask customers to omit names, addresses, plates, and payment details.</td>
+                    </tr>
+                </tbody>
+
+                <tbody>
+                    <tr>
+                        <th scope="rowgroup" colspan="8">Service area and follow-up</th>
+                    </tr>
+                    <tr>
+                        <th scope="row">Service ZIP code</th>
+                        <td>Supports an initial check of mobile service coverage.</td>
+                        <td>Yes</td>
+                        <td><code>input type="text"</code></td>
+                        <td><code>service_zip</code> = entered ZIP code</td>
+                        <td>
+                            <code>autocomplete="postal-code"</code><br>
+                            <code>inputmode="numeric"</code>
+                        </td>
+                        <td>Enter five digits, including any leading zero.</td>
+                        <td>Collect a ZIP code instead of an exact street address.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Email for estimate</th>
+                        <td>Provides one reply channel in a real request and demonstrates email validation in the
+                            prototype.</td>
+                        <td>Yes</td>
+                        <td><code>input type="email"</code></td>
+                        <td><code>email</code> = entered email address</td>
+                        <td><code>autocomplete="email"</code></td>
+                        <td>Use a fictional email address such as <code>driver@example.com</code>.</td>
+                        <td>Email is contact data. Use fictional data in the prototype and omit the phone number.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Request estimate</th>
+                        <td>Starts validation and shows the confirmation after successful validation.</td>
+                        <td>N/A</td>
+                        <td><code>button type="submit"</code></td>
+                        <td>N/A</td>
+                        <td>N/A</td>
+                        <td>Show an on-page confirmation after valid input.</td>
+                        <td>The confirmation tells customers that the demo sent no request or email.</td>
                     </tr>
                 </tbody>
             </table>
-        </body>
-        </html>
+        </div>
+    </main>
+</body>
+
+</html>
