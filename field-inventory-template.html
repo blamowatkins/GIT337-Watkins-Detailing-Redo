@@ -63,9 +63,8 @@
 
         <p>
             For a real request, the business would review the details and email
-            an estimate or ask for clarification. In this prototype, the customer
-            uses fictional information and sees an on-page confirmation. No
-            request is sent.
+            an estimate or ask for clarification. In this prototype, use fictional information only. When the entries
+            pass browser validation, a blank tab opens. The prototype sends no estimate request or email.
         </p>
 
         <div class="table-scroll" role="region" aria-label="Mobile detailing field inventory" tabindex="0">
@@ -184,13 +183,14 @@
                     </tr>
                     <tr>
                         <th scope="row">Request estimate</th>
-                        <td>Starts validation and shows the confirmation after successful validation.</td>
+                        <td>Lets the user attempt submission and triggers the browser’s built-in validation.</td>
                         <td>N/A</td>
                         <td><code>button type="submit"</code></td>
                         <td>N/A</td>
                         <td>N/A</td>
-                        <td>Show an on-page confirmation after valid input.</td>
-                        <td>The confirmation tells customers that the demo sent no request or email.</td>
+                        <td>Complete the required fields and correct any validation errors. Valid entries open a blank
+                            tab.</td>
+                        <td>Use fictional details only. The prototype sends no estimate request or email.</td>
                     </tr>
                 </tbody>
             </table>
